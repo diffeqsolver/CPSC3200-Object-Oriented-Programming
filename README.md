@@ -1,25 +1,22 @@
-CPSC 3200: Object-Oriented Development - Programming Assignment 4
-Overview
-This repository contains the implementation for Programming Assignment 4 (P4) in CPSC 3200: Object-Oriented Development.
-The assignment focuses on operator overloading and modern C++ memory management, 
-ensuring proper use of smart pointers while maintaining object-oriented principles.
+# Sequence classes and operator overloading in C++
 
-Objectives
-Extend previous class definitions (ArithSeq, DurableSeq, AsymPattern) with operator overloading.
-Implement smart pointers (std::unique_ptr, std::shared_ptr) for safe memory management.
-Suppress or allow object copying where appropriate, justifying design decisions.
-Follow contractual design principles for operator overloading to improve abstraction and usability.
-Key Features
-Class Redesign:
-DurableSeq rewritten from P3 with smart pointers.
-ArithSeq updated to support inheritance.
-AsymPattern reused with necessary modifications.
-Operator Overloading:
-==, !=, ++, --, [], and + implemented for relevant classes.
-<< overloaded for at least one class (with reasoning on >> omission).
-Memory Management:
-Replaced raw pointers with appropriate smart pointers.
-No STL containers (vector, map, etc.) are used.
-Testing & Driver:
-Functionally decomposed driver to demonstrate program requirements.
-Tests operator overloading, deep copying, and various class configurations.
+Seattle University · CPSC 3200 · Object-Oriented Development · Assignment 4
+
+This project explores how C++ classes manage ownership, copying, and operator behavior without standard library containers.
+
+## Class design
+
+| Class | Design decision |
+| --- | --- |
+| `ArithSeq` | Support inheritance for arithmetic sequences. |
+| `DurableSeq` | Replace raw owning pointers with smart pointers. |
+| `AsymPattern` | Adapt the existing pattern class to the new operator requirements. |
+
+## Implementation and tests
+
+- Use `std::unique_ptr` and `std::shared_ptr` to express ownership.
+- Define when objects can be copied and when copying must be disabled.
+- Implement comparison, increment, decrement, indexing, addition, and stream output where each operation applies.
+- Use the test driver to check operator behavior, deep copies, and different class configurations.
+
+[View my portfolio](https://diffeqsolver.github.io/personal-site/)
